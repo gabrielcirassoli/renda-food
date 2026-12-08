@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Faz a página se adaptar à largura do celular (essencial para a responsividade) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renda+Food | Visão Geral</title>
+
+  <!-- 1) Tailwind já compilado: funciona sem internet, direto pelo arquivo .html -->
+  <link rel="stylesheet" href="css/tailwind.css">
+  <!-- 2) CSS próprio: identidade visual da Renda+Food (cores, fontes, cards, tabela) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <div class="flex min-h-screen">
+
+    <!-- ==================== MENU LATERAL (aparece do tablet para cima: md:flex) ==================== -->
+    <aside class="sidebar hidden md:flex md:flex-col w-60 shrink-0 py-8">
+      <a href="#" class="logo px-6 mb-10">Renda<span class="logo__plus">+</span>Food</a>
+
+      <nav class="flex flex-col gap-1 text-sm">
+        <a href="#" class="menu-item menu-item--active">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+          Visão Geral
+        </a>
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          Ganhos
+        </a>
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>
+          Reservas
+        </a>
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          Arredondamento
+        </a>
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M9 5v6M15 13v6"/></svg>
+          Transações
+        </a>
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M5 21V10h6v11M11 14h8v7M8 10V4h3"/></svg>
+          Metas
+        </a>
+      </nav>
+
+      <!-- "Sair" empurrado para o fim do menu (mt-auto) -->
+      <div class="mt-auto text-sm">
+        <a href="#" class="menu-item">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="flex-1 min-w-0 p-4 pb-24 sm:p-6 lg:p-10 md:pb-10">
+
+      <!-- Logo no topo (só no celular, porque o menu lateral fica escondido) -->
+      <a href="#" class="logo md:hidden block mb-6">Renda<span class="logo__plus">+</span>Food</a>
+
+      <!-- Cabeçalho: saudação + seletor de mês -->
+      <header class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-3xl lg:text-4xl font-bold">Olá, Gabriel!</h1>
+          <p class="text-slate-500 mt-1">Veja um resumo dos seus ganhos e reservas.</p>
+        </div>
+        <div class="month-picker">
+          Março de 2026
+          <svg class="icon icon--gray" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>
+        </div>
+      </header>
+
+      <!-- Cards de resumo: 1 coluna no celular, 3 colunas a partir do tablet -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 mb-6">
+        <article class="card card--highlight">
+          <svg class="icon icon--red icon--lg" viewBox="0 0 24 24"><path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h14a1 1 0 0 1 1 1v4h-4a2 2 0 0 0 0 4h4v2a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></svg>
+          <p class="card__label">Saldo disponível</p>
+          <p class="card__value">R$ 1.250,00</p>
+        </article>
+
+        <article class="card">
+          <svg class="icon icon--red icon--lg" viewBox="0 0 24 24"><rect x="4" y="13" width="3" height="7" rx="1"/><rect x="10.5" y="8" width="3" height="12" rx="1"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>
+          <p class="card__label">Ganhos do mês</p>
+          <p class="card__value">R$ 2.480,00</p>
+          <span class="badge-up">+ 8%</span>
+        </article>
+
+        <article class="card">
+          <svg class="icon icon--red icon--lg" viewBox="0 0 24 24"><path d="M5 11a7 6 0 0 1 12-3l3-1-1 3a6 6 0 0 1 1 4l2 1v3h-3l-2 2v2h-3v-2H9v2H6v-3a6 6 0 0 1-1-8z"/><circle cx="16" cy="11" r=".5"/></svg>
+          <p class="card__label">Total em reservas</p>
+          <p class="card__value">R$ 1.230,00</p>
+        </article>
+      </section>
+
+      <!-- Gráfico + Reservas: empilhados no celular, lado a lado no desktop -->
+      <section class="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-6 mb-6">
+
+        <!-- Gráfico de linha feito com SVG (sem JavaScript) -->
+        <article class="card lg:col-span-3">
+          <h2 class="section-title">Evolução dos ganhos</h2>
+
+          <div class="flex gap-3">
+            <!-- Eixo Y -->
+            <div class="chart-y">
+              <span>400</span><span>300</span><span>200</span><span>100</span><span>0</span>
+            </div>
+
+            <div class="flex-1">
+              <svg class="chart" viewBox="0 0 400 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e5262b" stop-opacity=".25"/>
+                    <stop offset="1" stop-color="#e5262b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <!-- linhas de grade -->
+                <g class="chart__grid">
+                  <line x1="0" y1="0" x2="400" y2="0"/><line x1="0" y1="50" x2="400" y2="50"/>
+                  <line x1="0" y1="100" x2="400" y2="100"/><line x1="0" y1="150" x2="400" y2="150"/>
+                  <line x1="0" y1="199" x2="400" y2="199"/>
+                </g>
+                <!-- área preenchida embaixo da linha -->
+                <path fill="url(#area)" d="M0 150 L22 135 L44 115 L67 98 L89 84 L111 99 L133 78 L156 63 L178 76 L200 88 L222 65 L244 70 L267 32 L289 58 L311 35 L333 45 L356 25 L378 27 L400 0 L400 200 L0 200 Z"/>
+                <!-- linha do gráfico -->
+                <polyline class="chart__line" points="0,150 22,135 44,115 67,98 89,84 111,99 133,78 156,63 178,76 200,88 222,65 244,70 267,32 289,58 311,35 333,45 356,25 378,27 400,0"/>
+              </svg>
+              <!-- Eixo X -->
+              <div class="chart-x">
+                <span>01/03</span><span>07/03</span><span>14/03</span><span>21/03</span><span>28/03</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Suas reservas -->
+        <article class="card lg:col-span-2">
+          <h2 class="section-title">Suas reservas</h2>
+          <ul class="flex flex-col gap-5">
+            <li class="reserve">
+              <div class="reserve__icon">
+                <svg class="icon icon--red" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold">Combustível</p>
+                <p class="text-sm"><b>R$ 450,00</b> <span class="text-slate-500">/ R$ 800,00</span></p>
+                <div class="flex items-center gap-3 mt-1">
+                  <div class="progress"><div class="progress__fill" style="width:56%"></div></div>
+                  <span class="text-xs text-slate-500">56%</span>
+                </div>
+              </div>
+            </li>
+            <li class="reserve">
+              <div class="reserve__icon">
+                <svg class="icon icon--red" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold">Manutenção</p>
+                <p class="text-sm"><b>R$ 320,00</b> <span class="text-slate-500">/ R$ 1.000,00</span></p>
+                <div class="flex items-center gap-3 mt-1">
+                  <div class="progress"><div class="progress__fill" style="width:32%"></div></div>
+                  <span class="text-xs text-slate-500">32%</span>
+                </div>
+              </div>
+            </li>
+            <li class="reserve">
+              <div class="reserve__icon">
+                <svg class="icon icon--red" viewBox="0 0 24 24"><rect x="4" y="13" width="3" height="7" rx="1"/><rect x="10.5" y="8" width="3" height="12" rx="1"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>
+              </div>
+              <div class="flex-1">
+                <p class="font-semibold">Dia Fraco</p>
+                <p class="text-sm"><b>R$ 460,00</b> <span class="text-slate-500">/ R$ 1.000,00</span></p>
+                <div class="flex items-center gap-3 mt-1">
+                  <div class="progress"><div class="progress__fill" style="width:46%"></div></div>
+                  <span class="text-xs text-slate-500">46%</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Últimas movimentações (no celular a tabela rola para o lado: overflow-x-auto) -->
+      <section class="card">
+        <h2 class="section-title">Últimas movimentações</h2>
+        <div class="overflow-x-auto">
+          <table class="table-rf w-full text-sm">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Categoria</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>28/03/2026</td>
+                <td>Entrega - iFood</td>
+                <td>Ganho</td>
+                <td class="value value--in">+ R$ 85,00</td>
+              </tr>
+              <tr>
+                <td>27/03/2026</td>
+                <td>Abastecimento</td>
+                <td>Combustível</td>
+                <td class="value value--out">- R$ 50,00</td>
+              </tr>
+              <tr>
+                <td>26/03/2026</td>
+                <td>Arredondamento</td>
+                <td>Reserva</td>
+                <td class="value value--out">- R$ 0,60</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MENU INFERIOR (só no celular: md:hidden) ==================== -->
+  <nav class="bottom-nav md:hidden fixed bottom-0 inset-x-0 flex justify-around py-2 text-xs">
+    <a href="#" class="bottom-nav__item bottom-nav__item--active">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+      Início
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      Ganhos
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg>
+      Reservas
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+      Arredondar
+    </a>
+    <a href="#" class="bottom-nav__item">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16M9 5v6M15 13v6"/></svg>
+      Transações
+    </a>
+  </nav>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+/* =========================================================
+   Renda+Food — Identidade visual
+   O Tailwind cuida do layout (grid, flex, espaçamentos e
+   responsividade). Este arquivo define o PADRÃO da marca:
+   cores, fonte, bordas, cards, ícones, gráfico e tabela.
+   ========================================================= */
+
+/* ---------- 1. Cores e medidas da marca ---------- */
+:root {
+  --red: #e5262b;          /* vermelho principal da marca */
+  --red-light: #fdeeee;    /* fundo rosado dos destaques */
+  --green: #16a34a;        /* entrada de dinheiro */
+  --green-light: #dcfce7;
+  --border: #e5e7eb;       /* bordas dos cards */
+  --text-gray: #64748b;    /* textos secundários */
+  --radius: 14px;          /* arredondamento padrão */
+}
+
+/* ---------- 2. Fonte padrão (do sistema = abre sem internet) ---------- */
+body {
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- 3. Logo "Renda+Food" ---------- */
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.logo__plus {
+  color: var(--red);
+}
+
+/* ---------- 4. Ícones (SVG de linha) ---------- */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon--red  { color: var(--red); }
+.icon--gray { color: var(--text-gray); }
+.icon--lg   { width: 30px; height: 30px; }
+
+/* ---------- 5. Menu lateral ---------- */
+.sidebar {
+  background: #fafafa;
+  border-right: 1px solid var(--border);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: #4b5563;
+  text-decoration: none;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.menu-item:hover {
+  background: #f3f4f6;
+}
+
+/* Item ativo: fundo rosado + barrinha vermelha na esquerda */
+.menu-item--active {
+  background: var(--red-light);
+  color: var(--red);
+  font-weight: 600;
+}
+
+.menu-item--active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--red);
+}
+
+/* ---------- 6. Seletor de mês ---------- */
+.month-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  align-self: flex-start;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* ---------- 7. Cards (padrão de todas as seções) ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+
+.card--highlight {
+  background: var(--red-light);
+  border-color: #f8caca;
+}
+
+.card__label {
+  margin-top: 22px;
+  color: var(--text-gray);
+}
+
+.card__value {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.badge-up {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ---------- 8. Gráfico de linha (SVG) ---------- */
+.chart {
+  width: 100%;
+  height: 190px;
+  display: block;
+}
+
+.chart__grid line {
+  stroke: #eef0f3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* a linha não fica torta ao esticar */
+}
+
+.chart-y {
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-gray);
+  text-align: right;
+  line-height: 1;
+}
+
+.chart-x {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-gray);
+}
+
+/* ---------- 9. Reservas + barra de progresso ---------- */
+.reserve {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reserve__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: var(--red-light);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.reserve__icon .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.progress {
+  flex: 1;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--red);
+}
+
+/* ---------- 10. Tabela de movimentações ---------- */
+.table-rf {
+  border-collapse: collapse;
+  min-width: 520px; /* no celular, a tabela rola para o lado */
+}
+
+.table-rf thead tr {
+  background: #f1f3f6;
+}
+
+.table-rf th {
+  text-align: left;
+  font-weight: 500;
+  padding: 10px 16px;
+}
+
+.table-rf th:first-child { border-radius: 8px 0 0 8px; }
+.table-rf th:last-child  { border-radius: 0 8px 8px 0; }
+
+.table-rf td {
+  padding: 14px 16px;
+  color: #4b5563;
+  border-bottom: 1px solid #f1f3f6;
+}
+
+.table-rf tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.value {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-rf .value--in  { color: var(--green); }
+.table-rf .value--out { color: var(--red); }
+
+/* ---------- 11. Menu inferior (celular) ---------- */
+.bottom-nav {
+  background: #fff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 12px rgba(17, 24, 39, 0.06);
+}
+
+.bottom-nav__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--text-gray);
+  text-decoration: none;
+}
+
+.bottom-nav__item--active {
+  color: var(--red);
+  font-weight: 600;
+}
